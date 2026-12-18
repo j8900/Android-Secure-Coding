@@ -1,13 +1,11 @@
 InsecureBankv2 시큐어코딩
 ==========
 
-의도적으로 취약하게 만든 Android 실습 앱 [InsecureBankv2](https://github.com/dineshshetty/Android-InsecureBankv2)를 분석하고, 찾은 취약점을 시큐어코딩으로 조치한 프로젝트입니다.
+Android 실습 앱 [InsecureBankv2](https://github.com/dineshshetty/Android-InsecureBankv2)를 분석하고, 찾은 취약점을 바탕으로 시큐어코딩을 수행하였습니다.
 
 - 클라이언트: `InsecureBankv2/` (Android, Java)
 - 백엔드 서버: `AndroLabServer/` (Python 2, Flask)
 - 실습 계정: `dinesh / Dinesh@123$`, `jack / Jack@123$`
-
-> 학습용 실습 앱입니다. 실제 서비스에 사용하지 마세요.
 
 ## 조치 내역 요약
 
@@ -83,32 +81,3 @@ mWebView.getSettings().setAllowContentAccess(false);
 mWebView.loadDataWithBaseURL(null, statement.toString(), "text/html", "UTF-8", null);
 ```
 
-## 남은 과제
-
-아래 항목은 아직 조치하지 않았습니다.
-
-- **HTTP 평문 통신**: 서버와 `http://`로 통신합니다. HTTPS와 인증서 피닝이 필요합니다.
-- **서버의 `/devlogin` 엔드포인트**: 클라이언트 분기는 제거했지만 서버 라우트는 남아 있습니다.
-- **로그인 실패 시 서버 오류**: `login()`에서 로그인에 실패하면 `token` 변수가 정의되지 않아 오류가 납니다.
-- **비밀번호 평문 저장·전송**: 서버 DB에 비밀번호가 평문으로 저장되고, 이체와 계좌 조회 요청에 비밀번호를 그대로 보냅니다. 해시 저장과 토큰 인증으로 바꿔야 합니다.
-- **SMS 내용**: 비밀번호를 바꾸면 이전·새 비밀번호를 SMS 본문에 담아 보냅니다.
-- **`MODE_WORLD_READABLE` 사용**: `MyBroadCastReceiver`에 남아 있습니다.
-- **사용자 이름 저장**: SharedPreferences에 사용자 이름이 Base64로만 저장됩니다.
-- **루팅·에뮬레이터 탐지**: 파일 존재 여부만 확인하는 단순한 방식이라 쉽게 우회됩니다.
-- **WebViewClient**: `MyWebViewClient`가 모든 URL을 그대로 로드합니다.
-
-## 실행 방법
-
-1. 서버 실행
-   ```bash
-   cd AndroLabServer
-   pip install -r requirements.txt
-   python app.py --port 8888
-   ```
-2. `InsecureBankv2/` 프로젝트를 Android Studio에서 빌드해 에뮬레이터나 기기에 설치합니다.
-3. 앱의 Preferences 메뉴에서 서버 IP와 포트를 설정한 뒤 실습 계정으로 로그인합니다.
-
-## 출처 및 라이선스
-
-- 원본 프로젝트: [dineshshetty/Android-InsecureBankv2](https://github.com/dineshshetty/Android-InsecureBankv2) (Dinesh Shetty)
-- 라이선스: MIT ([LICENSE](LICENSE))
